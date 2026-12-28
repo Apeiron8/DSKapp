@@ -1,0 +1,218 @@
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --border: #334155;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --green: #16a34a;
+  --red: #dc2626;
+  --amber: #d97706;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.dsk-container {
+  max-width: 980px;
+  margin: 24px auto;
+  padding: 0 16px 64px;
+}
+
+.dsk-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.dsk-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dsk-logo {
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.dsk-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.dsk-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dsk-btn-green {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+  font-weight: 600;
+}
+
+.dsk-input,
+.dsk-select {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.dsk-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dsk-badge {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.dsk-row-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+/* Masaüstü tablosu */
+.dsk-table-wrap {
+  overflow-x: auto;
+}
+
+.dsk-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.dsk-table th,
+.dsk-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Mobil kart görünümü (varsayılan gizli) */
+.dsk-cards {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dsk-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.dsk-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dsk-card-name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.dsk-card-group {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.dsk-status-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.dsk-status-btn {
+  padding: 12px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dsk-status-btn.active-geldi {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.dsk-status-btn.active-gelmedi {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.dsk-status-btn.active-mazeretli {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #fff;
+}
+
+/* 720px altında tabloyu gizle, mobil kartları göster */
+@media (max-width: 720px) {
+  .dsk-container {
+    margin: 12px auto;
+    padding: 0 12px 64px;
+  }
+
+  .dsk-table-wrap {
+    display: none;
+  }
+
+  .dsk-cards {
+    display: flex;
+  }
+
+  .dsk-actions {
+    width: 100%;
+  }
+
+  .dsk-row-bar form,
+  .dsk-row-bar input {
+    width: 100%;
+  }
+}

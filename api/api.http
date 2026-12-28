@@ -1,0 +1,12 @@
+### Öğrencileri listele
+GET http://localhost:5226/ogrenciler
+
+### Yeni öğrenci ekle
+POST http://localhost:5226/ogrenciler
+Content-Type: application/json
+
+{
+  "ad": "Ali Yılmaz",
+  "grup": "Pzt-Çrş 17:00",
+  "durum": "Geldi"
+}
