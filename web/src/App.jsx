@@ -70,7 +70,7 @@ function durumSinifi(secili, d) {
 }
 
 export default function App() {
-  const bugunStr = new Date().toISOString().slice(0, 10);
+  const bugunStr = new Date().toLocaleDateString("en-CA"); // yerel tarih, YYYY-AA-GG
 
   const [auth, setAuth] = useState(() => authOku());
   const [kullaniciAdi, setKullaniciAdi] = useState("");
@@ -573,8 +573,8 @@ export default function App() {
           >
             Yarın →
           </button>
-          <button type="button" className="dsk-btn" onClick={excelKaydet}>
-            Excel&apos;e Kaydet (.csv)
+          <button type="button" className="dsk-btn" onClick={excelPaylas}>
+            Paylaş (Excel)
           </button>
           <button type="button" className="dsk-btn" onClick={() => cikisYap("")}>
             Çıkış Yap
