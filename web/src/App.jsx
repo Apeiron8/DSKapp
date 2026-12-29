@@ -17,8 +17,10 @@ const SEANSLAR = [
   "Perşembe 20.00-22.00",
   "Cuma 18.00-20.00 Eğitim",
   "Cuma 20.00-22.00 Performans",
-  "Haftasonu 13.00-15.00 Performans",
-  "Haftasonu 15.00-16.30 Altyapı",
+  "Cumartesi 13.00-15.30 Performans",
+  "Cumartesi 15.30-16.30 Altyapı",
+  "Pazar 13.00-15.30 Performans",
+  "Pazar 15.30-16.30 Altyapı",
 ];
 
 const ESKI_SEANS_ESLESME = {
