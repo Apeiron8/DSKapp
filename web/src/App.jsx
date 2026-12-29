@@ -411,7 +411,7 @@ export default function App() {
     }
   }
 
-  function excelKaydet() {
+    async function excelPaylas() {
     const satirlar = [
       [`Yoklama Raporu - ${seciliSeans} - Tarih: ${tarihEtiketi}`],
       ["Tarih", "Seans", "ID", "Ad", "Durum"],
@@ -430,13 +430,24 @@ export default function App() {
       )
       .join("\r\n");
 
-    const blob = new Blob(["\uFEFF" + csv], {
-      type: "text/csv;charset=utf-8;",
-    });
-    const url = URL.createObjectURL(blob);
+    const dosyaAdi = `yoklama-${tarihEtiketi}-${seciliSeans.replaceAll(" ", "_")}.csv`;
+    const dosya = new File(["\uFEFF" + csv], dosyaAdi, { type: "text/csv" });
+
+    // Telefonda paylaşım menüsünü aç
+    if (navigator.canShare?.({ files: [dosya] })) {
+      try {
+        await navigator.share({ files: [dosya] });
+        return;
+      } catch (err) {
+        if (err.name === "AbortError") return; // kullanıcı vazgeçti
+      }
+    }
+
+    // Paylaşım desteklenmiyorsa indir
+    const url = URL.createObjectURL(dosya);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `yoklama-${tarihEtiketi}-${seciliSeans.replaceAll(" ", "_")}.csv`;
+    a.download = dosyaAdi;
     a.click();
     URL.revokeObjectURL(url);
     geciciMesaj("CSV indirildi.");
